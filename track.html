@@ -6,52 +6,144 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>Arby's equipment updates</title>
-  <link rel="stylesheet" href="track.css?v=wo-only-1">
-  <script type="module" src="track.mjs?v=form-only-dual-route-1"></script>
+  <title>Arby's Equipment Tracker — Coca-Cola Service Coordination</title>
+  <link rel="stylesheet" href="track.css?v=five-step-1">
+  <script type="module" src="track.mjs?v=five-step-1"></script>
 </head>
 <body>
   <div class="page-shell">
     <header class="site-header">
-      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      <div><strong>Arby's equipment updates</strong><span>Coca-Cola service coordination</span></div>
+      <div class="header-inner">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="brand-copy">
+            <strong>Arby's Equipment Tracker</strong>
+            <span>Coca-Cola Service Coordination</span>
+          </div>
+        </div>
+        <div id="header-verified-pill" class="verified-pill" hidden>
+          <span class="verified-dot" aria-hidden="true"></span>
+          <span id="header-verified-text">Last Verified</span>
+        </div>
+      </div>
+      <div class="header-accent-bar" aria-hidden="true"></div>
     </header>
+
     <main>
-      <section id="loading" class="state-card" role="status">Opening your project status…</section>
-      <section id="unavailable" class="state-card" role="alert" hidden>
-        <h1>This status link is unavailable.</h1>
-        <p>It may have expired, changed, or become inactive. Please reply to the email that shared it if you need an update.</p>
+      <section id="loading" class="state-card" role="status">
+        <div class="state-spinner" aria-hidden="true"></div>
+        <p>Opening your encrypted project status…</p>
       </section>
+
+      <section id="unavailable" class="state-card state-card-unavailable" role="alert" hidden>
+        <p class="eyebrow">Link Unavailable</p>
+        <h1>This status link is unavailable.</h1>
+        <p>It may have expired, changed, or become inactive. Please reply to the email that shared this link if you need a current update.</p>
+      </section>
+
       <section id="project" hidden>
-        <p id="project-eyebrow" class="eyebrow">Your installation progress</p>
-        <h1 id="project-title">Follow your installation</h1>
-        <p class="intro">This page shows verified information from the Arby's service workstream. A requested date is a planning request until the installation date is confirmed.</p>
-        <p id="scope-note" class="scope-note" hidden>Work orders verified so far; others may exist. This is a limited view of the records checked to date.</p>
-        <p id="source-time" class="source-time"></p>
         <section id="freshness-warning" class="freshness-warning" role="status" aria-live="polite" hidden>
           <strong id="freshness-title"></strong>
           <p id="freshness-copy"></p>
         </section>
-        <div class="summary-grid">
-          <div class="summary-card"><span>Customer requested date</span><strong id="requested-date"></strong><small id="requested-date-note">This is the date requested in the form.</small></div>
-          <div class="summary-card"><span>Confirmed installation date</span><strong id="confirmed-date"></strong><small id="confirmed-note"></small></div>
-          <div id="progress-card" class="summary-card progress-card"><span>Progress</span><strong id="progress-count"></strong><small>of six phases complete</small></div>
-        </div>
-        <div class="tracking-sections">
-          <section id="milestone-section">
-            <div class="section-heading"><div><p class="eyebrow">The path ahead</p><h2 id="milestone-heading">Project milestones</h2></div></div>
-            <ol id="milestone-list" class="milestone-list"></ol>
-          </section>
-          <section id="visit-section">
-            <div class="section-heading visit-heading"><div><p class="eyebrow">Individual field visits</p><h2 id="visit-heading">Work orders</h2></div><p id="visit-intro">Visit states come from verified work-order records. A date alone does not mark work complete.</p></div>
-            <p id="visit-empty" class="visit-empty" hidden></p>
-            <ol id="visit-list" class="visit-list"></ol>
-          </section>
-        </div>
-        <p class="help-note">Dates and work steps can change as plans are confirmed. For questions or a change to your request, reply to the email that shared this link.</p>
+
+        <section class="store-hero-card" aria-labelledby="project-title">
+          <div class="store-hero-top">
+            <div>
+              <p id="project-eyebrow" class="eyebrow">Equipment Milestone Tracker</p>
+              <h1 id="project-title">Equipment Installation Status</h1>
+            </div>
+            <div class="progress-summary-pill" aria-live="polite">
+              <span id="progress-count-text">0 of 5 Milestones Complete</span>
+            </div>
+          </div>
+
+          <dl class="store-meta-grid">
+            <div class="meta-tile">
+              <dt>Store #</dt>
+              <dd id="meta-store-number">—</dd>
+            </div>
+            <div class="meta-tile">
+              <dt>City / State</dt>
+              <dd id="meta-city-state">—</dd>
+            </div>
+            <div class="meta-tile">
+              <dt>Package Scope</dt>
+              <dd id="meta-package-scope">—</dd>
+            </div>
+            <div class="meta-tile meta-tile-verified">
+              <dt>Last Verified</dt>
+              <dd id="source-time">—</dd>
+            </div>
+          </dl>
+
+          <div class="dates-strip">
+            <div class="date-block">
+              <span class="date-label">Requested Target Date <span class="tag-unconfirmed">Unconfirmed</span></span>
+              <strong id="requested-date">—</strong>
+              <small id="requested-date-note"></small>
+            </div>
+            <div id="confirmed-date-block" class="date-block">
+              <span class="date-label">Confirmed Installation Date</span>
+              <strong id="confirmed-date">—</strong>
+              <small id="confirmed-note"></small>
+            </div>
+          </div>
+        </section>
+
+        <section class="whats-next-card" aria-labelledby="whats-next-heading">
+          <div class="whats-next-eyebrow">What's Next</div>
+          <h2 id="whats-next-heading"></h2>
+          <p id="whats-next-body"></p>
+          <p class="whats-next-contact">Need to adjust timing or ask a question? Reply directly to the email that shared this link.</p>
+        </section>
+
+        <section class="stepper-section" aria-labelledby="stepper-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">5-Step Project Journey</p>
+              <h2 id="stepper-heading">Installation Milestones</h2>
+            </div>
+            <div class="legend" aria-label="Status key">
+              <span class="legend-item legend-completed">Completed</span>
+              <span class="legend-item legend-inProgress">In Progress</span>
+              <span class="legend-item legend-scheduled">Scheduled</span>
+              <span class="legend-item legend-pending">Pending</span>
+            </div>
+          </div>
+
+          <div class="stepper-rail-wrap" aria-hidden="true">
+            <div class="stepper-track">
+              <div id="stepper-track-fill" class="stepper-track-fill"></div>
+            </div>
+            <ol id="stepper-nodes" class="stepper-nodes"></ol>
+          </div>
+
+          <ol id="milestone-list" class="milestone-grid"></ol>
+
+          <p id="other-work-orders-notice" class="subtle-notice"></p>
+        </section>
+
+        <section id="visit-section" class="visits-section" aria-labelledby="visit-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Verified Field Activity</p>
+              <h2 id="visit-heading">Work Orders Verified to Date</h2>
+            </div>
+            <p class="section-subcopy">Statuses reflect verified field records. Dates alone do not mark work complete.</p>
+          </div>
+          <p id="visit-empty" class="visit-empty" hidden></p>
+          <ol id="visit-list" class="visit-list"></ol>
+        </section>
       </section>
     </main>
-    <footer>Arby's equipment updates · Coca-Cola service coordination</footer>
+
+    <footer>
+      <span>Arby's Equipment Tracker · Coca-Cola Service Coordination</span>
+      <span>Private encrypted status link · No customer notes, pricing, or internal records displayed</span>
+    </footer>
   </div>
 </body>
 </html>

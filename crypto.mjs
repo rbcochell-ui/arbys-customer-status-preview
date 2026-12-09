@@ -40,6 +40,29 @@ function exactKeys(value, expected) {
     && expected.every((key) => Object.prototype.hasOwnProperty.call(value, key));
 }
 
+function allowedKeys(value, required, optional = []) {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
+  const keys = Object.keys(value);
+  const allowed = new Set([...required, ...optional]);
+  return required.every((key) => Object.prototype.hasOwnProperty.call(value, key))
+    && keys.every((key) => allowed.has(key));
+}
+
+const DISALLOWED_STORE_RE = /(https?:\/\/|@|\$)/i;
+
+function validStoreText(value) {
+  return typeof value === 'string' && value.trim().length > 0
+    && value.length <= 80 && !DISALLOWED_STORE_RE.test(value);
+}
+
+function validOptionalStore(store) {
+  if (store === undefined) return true;
+  return exactKeys(store, ['storeNumber', 'cityState', 'packageScope'])
+    && validStoreText(store.storeNumber)
+    && validStoreText(store.cityState)
+    && validStoreText(store.packageScope);
+}
+
 function validDate(value, nullable = false) {
   if (value === null && nullable) return true;
   if (typeof value !== 'string' || !DATE_RE.test(value)) return false;
@@ -61,7 +84,8 @@ export function rosterWorkOrdersPhase(visits) {
 
 export function validateProject(value) {
   if (value?.schema === FORM_ONLY_SCHEMA) {
-    if (!exactKeys(value, ['schema', 'slug', 'customerRequestedDate', 'lastVerifiedAtUtc', 'milestones', 'visits'])
+    if (!allowedKeys(value, ['schema', 'slug', 'customerRequestedDate', 'lastVerifiedAtUtc', 'milestones', 'visits'], ['store'])
+      || !validOptionalStore(value.store)
       || !HANDLE_RE.test(value.slug) || !validDate(value.customerRequestedDate, true)
       || !validUtc(value.lastVerifiedAtUtc) || !Array.isArray(value.visits)
       || value.visits.length !== 0 || !exactKeys(value.milestones, PHASE_IDS)
@@ -75,7 +99,8 @@ export function validateProject(value) {
   const roster = value?.schema === ROSTER_PROJECT_SCHEMA;
   const observedSubset = value?.schema === OBSERVED_SUBSET_SCHEMA;
   if (roster || observedSubset) {
-    if (!exactKeys(value, ['schema', 'slug', 'customerRequestedDate', 'lastVerifiedAtUtc', 'milestones', 'visits'])
+    if (!allowedKeys(value, ['schema', 'slug', 'customerRequestedDate', 'lastVerifiedAtUtc', 'milestones', 'visits'], ['store'])
+      || !validOptionalStore(value.store)
       || !HANDLE_RE.test(value.slug) || !validDate(value.customerRequestedDate, true)
       || !validUtc(value.lastVerifiedAtUtc)) {
       throw new Error('Customer work-order view shape or identity is invalid');
@@ -107,7 +132,8 @@ export function validateProject(value) {
   const legacy = value?.schema === LEGACY_PROJECT_SCHEMA;
   const fields = ['schema', 'slug', 'customerRequestedDate', 'confirmedInstallDate', 'lastVerifiedAtUtc', 'milestones'];
   if (!legacy) fields.push('visits');
-  if (!exactKeys(value, fields)) {
+  if (!(legacy ? exactKeys(value, fields) : allowedKeys(value, fields, ['store']))
+    || (!legacy && !validOptionalStore(value.store))) {
     throw new Error('Customer status has an unexpected shape');
   }
   if (![LEGACY_PROJECT_SCHEMA, PROJECT_SCHEMA].includes(value.schema) || !HANDLE_RE.test(value.slug)) {
