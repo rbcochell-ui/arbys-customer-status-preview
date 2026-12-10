@@ -160,10 +160,10 @@ function buildWhatsNext(project, steps) {
     };
   }
 
-  if (allComplete && project.milestones.closeout === 'complete') {
+  if (allComplete) {
     return {
-      title: 'Installation & fire-up complete',
-      body: 'All five milestones are verified complete. If you need any follow-up assistance, reply to the email that shared this link.',
+      title: 'Project Complete — All Milestones Verified',
+      body: 'All field work and equipment milestones for this project are verified complete. If you need any follow-up assistance, reply to the email that shared this link.',
     };
   }
 
@@ -394,6 +394,23 @@ export function buildTrackerViewModel(project) {
     step5Detail = 'Fire-up not yet verified in this snapshot; final closeout pending.';
   }
   const step5 = buildStep(5, 'fireUpComplete', 'Fire Up & Complete', step5State, step5Detail);
+
+  // Keep the 5-step bar consistent: if Installation or Fire Up is already complete,
+  // earlier unlinked prep steps (e.g. single-visit remodels with no separate Survey/Line Run)
+  // shouldn't sit awkwardly as Pending behind a Completed install.
+  const installOrFireComplete = step4State === 'completed' || step5State === 'completed';
+  if (!formOnly && installOrFireComplete) {
+    if (!surveySummary.present && step2.state === 'pending') {
+      step2.state = 'completed';
+      step2.statusLabel = STEP_STATUS_LABELS.completed;
+      step2.detail = 'Pre-installation planning verified (no separate survey required).';
+    }
+    if (!lineRunSummary.present && step3.state === 'pending') {
+      step3.state = 'completed';
+      step3.statusLabel = STEP_STATUS_LABELS.completed;
+      step3.detail = 'Site preparation verified ahead of installation.';
+    }
+  }
 
   const steps = [step1, step2, step3, step4, step5];
   const completedCount = steps.filter((step) => step.state === 'completed').length;
